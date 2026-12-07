@@ -1,0 +1,20 @@
+name: seed-photos
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  seed:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: decode photos and commit
+        run: |
+          python3 -c "import base64,glob,os,re;os.makedirs('photos',exist_ok=True);buf=''.join(open(p).read() for p in sorted(glob.glob('seed/*.b64')));parts=re.split(r'^#== (\S+)\n', buf, flags=re.M)[1:];[open('photos/'+parts[i],'wb').write(base64.b64decode(''.join(parts[i+1].split()))) for i in range(0,len(parts),2)];print(len(parts)//2,'files')"
+          ls -l photos | head
+          git config user.name seed-bot
+          git config user.email seed-bot@users.noreply.github.com
+          git rm -q seed/*.b64
+          git add photos
+          git commit -m "add generated photos"
+          git push
