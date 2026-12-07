@@ -1,4 +1,4 @@
-import{r as v}from"./vendor.js";var qs={exports:{}},ee={};/**
+import{r as v}from"/petal-house-sample/vendor.js";var qs={exports:{}},ee={};/**
  * @license React
  * react-jsx-runtime.production.min.js
  *
